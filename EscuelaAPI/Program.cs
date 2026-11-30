@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
-using EscuelaAPI.Models;
+//using EscuelaAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<EscuelaBdContext>(opciones =>
-    opciones.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection"))
-);
+//builder.Services.AddDbContext<EscuelaBdContext>(opciones =>
+//    opciones.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection"))
+//);
 
 builder.Services.AddCors(opciones =>
     opciones.AddPolicy("EscuelaPolicy", policy =>
