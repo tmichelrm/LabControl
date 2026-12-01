@@ -1,30 +1,35 @@
 using System.Text.Json.Serialization;
-//using EscuelaAPI.Models;
+using EscuelaAPI.Hubs;
+using EscuelaAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//builder.Services.AddDbContext<EscuelaBdContext>(opciones =>
-//    opciones.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection"))
-//);
+builder.Services.AddDbContext<LabDbContext>(opciones =>
+    opciones.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection"))
+);
 
 builder.Services.AddCors(opciones =>
     opciones.AddPolicy("EscuelaPolicy", policy =>
         policy.WithOrigins("http://localhost:4200")
         .AllowAnyHeader()
         .AllowAnyMethod()
+        .AllowCredentials()
     )
 );
-
-
 
 // Add services to the container.
 
 builder.Services.AddControllers().AddJsonOptions(
-    x => x.JsonSerializerOptions.ReferenceHandler=ReferenceHandler.IgnoreCycles
+    x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles
 );
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddSignalR().AddJsonProtocol(opciones =>
+{
+    opciones.PayloadSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+});
 
 var app = builder.Build();
 
@@ -36,11 +41,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseAuthorization();
 
 app.UseCors("EscuelaPolicy");
 
 app.MapControllers();
+app.MapHub<LabHub>("/hub/lab");
 
 app.Run();
 
