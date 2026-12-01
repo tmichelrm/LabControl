@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probar Hub Lab</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    #estado { font-weight: 600; }
+    .ok { color: #0a7a2f; }
+    .warn { color: #a15c00; }
+    .error { color: #b00020; }
+    pre { background: #f4f4f4; padding: 0.75rem; border-radius: 6px; overflow: auto; }
+    button { margin-right: 0.5rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Prueba SignalR — LabHub</h1>
+  <p>Estado: <span id="estado" class="warn">Desconectado</span></p>
+  <button id="btnConectar">Conectar</button>
+  <button id="btnDesconectar">Desconectar</button>
+  <h2>Eventos recibidos</h2>
+  <pre id="log">Esperando eventos...\nHaz POST/PUT en Bruno (prestamo, devolucion o falla critica).</pre>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script>
+    const estado = document.getElementById("estado");
+    const log = document.getElementById("log");
+    const btnConectar = document.getElementById("btnConectar");
+    const btnDesconectar = document.getElementById("btnDesconectar");
+
+    function pintarEstado(texto, clase) {
+      estado.textContent = texto;
+      estado.className = clase;
+    }
+
+    function agregarLog(titulo, data) {
+      const hora = new Date().toLocaleTimeString();
+      const bloque = `[${hora}] ${titulo}\n${JSON.stringify(data, null, 2)}\n\n`;
+      log.textContent = bloque + log.textContent;
+    }
+
+    const conexion = new signalR.HubConnectionBuilder()
+      .withUrl("/hub/lab")
+      .withAutomaticReconnect([0, 2000, 5000, 10000])
+      .configureLogging(signalR.LogLevel.Information)
+      .build();
+
+    conexion.on("PrestamoSolicitado", (data) => agregarLog("PrestamoSolicitado", data));
+    conexion.on("EquipoDevuelto", (data) => agregarLog("EquipoDevuelto", data));
+    conexion.on("FallaCritica", (data) => agregarLog("FallaCritica", data));
+
+    conexion.onreconnecting((err) => {
+      console.warn("Reconectando...", err);
+      pintarEstado("Reconectando...", "warn");
+    });
+
+    conexion.onreconnected((id) => {
+      console.info("Reconectado", id);
+      pintarEstado("Conectado (reconectado)", "ok");
+    });
+
+    conexion.onclose((err) => {
+      console.error("Conexion cerrada", err);
+      pintarEstado("Desconectado", "error");
+    });
+
+    btnConectar.addEventListener("click", async () => {
+      try {
+        await conexion.start();
+        pintarEstado("Conectado", "ok");
+        agregarLog("Sistema", { mensaje: "Conexion iniciada", connectionId: conexion.connectionId });
+      } catch (err) {
+        console.error(err);
+        pintarEstado("Error al conectar", "error");
+        agregarLog("Error", { mensaje: String(err) });
+      }
+    });
+
+    btnDesconectar.addEventListener("click", async () => {
+      await conexion.stop();
+      pintarEstado("Desconectado", "error");
+    });
+  </script>
+</body>
+</html>
