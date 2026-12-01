@@ -1,0 +1,55 @@
+<div class="mb-3">
+  <h1 class="h3 mb-1">Mapa y ubicación de equipos</h1>
+  <p class="text-muted mb-0">
+    Usa geolocalización del navegador o haz clic en el mapa, elige un equipo y guarda.
+  </p>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label" for="equipo">Equipo</label>
+    <select
+      id="equipo"
+      class="form-select"
+      [(ngModel)]="equipoSeleccionado"
+      [disabled]="cargando()"
+    >
+      <option [ngValue]="null">Selecciona un equipo</option>
+      @for (e of equipos(); track e.id) {
+        <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>
+      }
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Latitud</label>
+    <input class="form-control" [value]="latitud() ?? ''" readonly />
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Longitud</label>
+    <input class="form-control" [value]="longitud() ?? ''" readonly />
+  </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <button class="btn btn-primary" type="button" (click)="obtenerMiUbicacion()">
+    Usar mi ubicación
+  </button>
+  <button
+    class="btn btn-success"
+    type="button"
+    (click)="guardarUbicacion()"
+    [disabled]="guardando()"
+  >
+    Guardar en equipo
+  </button>
+</div>
+
+<div id="mapaLab" class="mapa-lab"></div>
