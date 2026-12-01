@@ -1,55 +1,71 @@
-<div class="mb-3">
-  <h1 class="h3 mb-1">Mapa y ubicación de equipos</h1>
-  <p class="text-muted mb-0">
-    Usa geolocalización del navegador o haz clic en el mapa, elige un equipo y guarda.
-  </p>
-</div>
-
-@if (error()) {
-  <div class="alert alert-danger">{{ error() }}</div>
-}
-@if (mensaje()) {
-  <div class="alert alert-success">{{ mensaje() }}</div>
-}
-
-<div class="row g-3 mb-3">
-  <div class="col-md-4">
-    <label class="form-label" for="equipo">Equipo</label>
-    <select
-      id="equipo"
-      class="form-select"
-      [(ngModel)]="equipoSeleccionado"
-      [disabled]="cargando()"
-    >
-      <option [ngValue]="null">Selecciona un equipo</option>
-      @for (e of equipos(); track e.id) {
-        <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>
-      }
-    </select>
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Mapa y ubicación de equipos</h1>
+      <p>Use su ubicación o haga clic en el mapa, elija un equipo y guarde.</p>
+    </div>
+    <ul class="leyenda" aria-label="Leyenda de estados">
+      <li><span class="punto d"></span>Disponible</li>
+      <li><span class="punto p"></span>Prestado</li>
+      <li><span class="punto r"></span>En reparación</li>
+    </ul>
   </div>
 
-  <div class="col-md-3">
-    <label class="form-label">Latitud</label>
-    <input class="form-control" [value]="latitud() ?? ''" readonly />
-  </div>
-  <div class="col-md-3">
-    <label class="form-label">Longitud</label>
-    <input class="form-control" [value]="longitud() ?? ''" readonly />
-  </div>
-</div>
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+  @if (mensaje()) {
+    <div class="lc-alert lc-alert--ok" role="status">{{ mensaje() }}</div>
+  }
 
-<div class="d-flex flex-wrap gap-2 mb-3">
-  <button class="btn btn-primary" type="button" (click)="obtenerMiUbicacion()">
-    Usar mi ubicación
-  </button>
-  <button
-    class="btn btn-success"
-    type="button"
-    (click)="guardarUbicacion()"
-    [disabled]="guardando()"
-  >
-    Guardar en equipo
-  </button>
-</div>
+  <div class="layout">
+    <aside class="lc-card panel">
+      <div class="lc-card__head">
+        <h2>Asignar ubicación <small>{{ equipos().length }} equipos en el inventario</small></h2>
+      </div>
+      <div class="lc-card__body panel__cuerpo">
+        <div class="lc-field">
+          <label class="lc-label" for="equipo">Equipo</label>
+          <select id="equipo" class="lc-input" [(ngModel)]="equipoSeleccionedo" [disabled]="cargando()">
+            <option [ngValue]="null">Seleccione un equipo</option>
+            @for (e of equipos(); track e.id) {
+              <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>
+            }
+          </select>
+        </div>
 
-<div id="mapaLab" class="mapa-lab"></div>
+        <div class="coords">
+          <div class="lc-field">
+            <label class="lc-label" for="lat">Latitud</label>
+            <input id="lat" class="lc-input" [value]="latitud() ?? ''" placeholder="—" readonly />
+          </div>
+          <div class="lc-field">
+            <label class="lc-label" for="lng">Longitud</label>
+            <input id="lng" class="lc-input" [value]="longitud() ?? ''" placeholder="—" readonly />
+          </div>
+        </div>
+
+        <button class="lc-btn lc-btn--ghost lc-btn--block" type="button" (click)="obtenerMiUbicacion()">
+          <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="8" />
+          </svg>
+          Usar mi ubicación
+        </button>
+
+        <button class="lc-btn lc-btn--success lc-btn--block" type="button" (click)="guardarUbicacion()" [disabled]="guardando()">
+          @if (guardando()) {
+            <span class="lc-spin" aria-hidden="true"></span> Guardando…
+          } @else {
+            Guardar en equipo
+          }
+        </button>
+
+        <p class="ayuda">Consejo: también puede hacer clic directamente sobre el mapa para tomar las coordenadas.</p>
+      </div>
+    </aside>
+
+    <div class="lc-card mapa-caja">
+      <div id="mapaLab" class="mapa-lab"></div>
+    </div>
+  </div>
+</section>

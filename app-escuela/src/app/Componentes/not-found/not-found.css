@@ -1,0 +1,21 @@
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 4rem;
+  text-align: center;
+  color: var(--lc-ink-2);
+}
+.vacio h1 { color: var(--lc-ink); font-size: 1.6rem; }
+.vacio .lc-btn { margin-top: 0.75rem; }
+.vacio__codigo {
+  font-size: clamp(4rem, 14vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, #6366f1, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

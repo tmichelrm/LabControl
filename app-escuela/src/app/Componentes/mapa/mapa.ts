@@ -11,6 +11,27 @@ import { firstValueFrom } from 'rxjs';
 import { mensajeError } from '../../Utiles/errores';
 import { Equipo, EquiposService } from '../../Servicios/equipos';
 
+const ETIQUETA_ESTADO: Record<string, string> = {
+  disponible: 'Disponible',
+  prestado: 'Prestado',
+  reparacion: 'En reparación',
+};
+
+// Evita inyectar HTML en los popups con datos que vienen de la API
+const esc = (t: unknown) =>
+  String(t ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string,
+  );
+
+const pin = (clase: string) =>
+  L.divIcon({
+    className: 'lc-pin-wrap',
+    html: `<span class="lc-pin lc-pin--${clase}"></span>`,
+    iconSize: [26, 26],
+    iconAnchor: [13, 26],
+    popupAnchor: [0, -26],
+  });
+
 @Component({
   selector: 'app-mapa',
   standalone: true,
@@ -28,7 +49,7 @@ export class Mapa implements AfterViewInit, OnDestroy {
   protected readonly mensaje = signal('');
   protected readonly latitud = signal<number | null>(null);
   protected readonly longitud = signal<number | null>(null);
-  protected equipoSeleccionado: number | null = null;
+  protected equipoSeleccionedo: number | null = null;
 
   private mapa?: L.Map;
   private capaMarcadores?: L.LayerGroup;
@@ -62,9 +83,15 @@ export class Mapa implements AfterViewInit, OnDestroy {
         this.mostrarMarcadorActual(lat, lng, 'Mi ubicación');
         this.mensaje.set('Ubicación obtenida del navegador');
       },
-      () => {
+      (err) => {
+        const causas: Record<number, string> = {
+          1: 'Permiso de ubicación denegado. Actívelo en el candado de la barra de direcciones.',
+          2: 'No fue posible determinar su posición en este momento.',
+          3: 'Se agotó el tiempo de espera para obtener la ubicación.',
+        };
         this.error.set(
-          'No se pudo obtener la ubicación. Revisa permisos del navegador.',
+          causas[err.code] ??
+            'No se pudo obtener la ubicación. Revise los permisos del navegador.',
         );
       },
       { enableHighAccuracy: true, timeout: 10000 },
@@ -75,8 +102,8 @@ export class Mapa implements AfterViewInit, OnDestroy {
     this.error.set('');
     this.mensaje.set('');
 
-    if (this.equipoSeleccionado == null) {
-      this.error.set('Selecciona un equipo');
+    if (this.equipoSeleccionedo == null) {
+      this.error.set('Seleccione un equipo');
       return;
     }
 
@@ -90,7 +117,7 @@ export class Mapa implements AfterViewInit, OnDestroy {
     this.guardando.set(true);
     try {
       await firstValueFrom(
-        this.equiposApi.actualizarUbicacion(this.equipoSeleccionado, lat, lng),
+        this.equiposApi.actualizarUbicacion(this.equipoSeleccionedo, lat, lng),
       );
       this.mensaje.set('Ubicación guardada en la API');
       await this.cargarEquipos();
@@ -152,9 +179,14 @@ export class Mapa implements AfterViewInit, OnDestroy {
     this.capaMarcadores?.clearLayers();
 
     for (const equipo of conUbicacion) {
-      const marker = L.marker([Number(equipo.latitud), Number(equipo.longitud)]);
+      const clave = String(equipo.estado ?? '').toLowerCase();
+      const marker = L.marker([Number(equipo.latitud), Number(equipo.longitud)], {
+        icon: pin(clave in ETIQUETA_ESTADO ? clave : 'disponible'),
+      });
       marker.bindPopup(
-        `<strong>${equipo.nombre}</strong><br>${equipo.numeroSerie}<br>Estado: ${equipo.estado}`,
+        `<div class="lc-popup"><strong>${esc(equipo.nombre)}</strong>` +
+          `<span class="serie">${esc(equipo.numeroSerie)}</span>` +
+          `<span class="lc-chip lc-chip--${esc(clave)}">${esc(ETIQUETA_ESTADO[clave] ?? equipo.estado)}</span></div>`,
       );
       this.capaMarcadores?.addLayer(marker);
     }
@@ -165,13 +197,13 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
     if (this.marcadorActual) {
       this.marcadorActual.setLatLng([lat, lng]);
-      this.marcadorActual.bindPopup(texto).openPopup();
+      this.marcadorActual.bindPopup(esc(texto)).openPopup();
       return;
     }
 
-    this.marcadorActual = L.marker([lat, lng])
+    this.marcadorActual = L.marker([lat, lng], { icon: pin('actual') })
       .addTo(this.mapa)
-      .bindPopup(texto)
+      .bindPopup(esc(texto))
       .openPopup();
   }
 }

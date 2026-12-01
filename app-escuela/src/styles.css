@@ -1,1 +1,412 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================
+   LabControl · estilos globales
+   Sistema de diseño propio (prefijo lc-), sin depender de Bootstrap
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --lc-bg: #f4f6fb;
+  --lc-surface: #ffffff;
+  --lc-surface-2: #f8fafc;
+  --lc-line-strong: #cbd5e1;
+  --lc-nav-bg: rgba(255, 255, 255, 0.85);
+  --lc-ok-ink: #15803d;
+  --lc-info-ink: #1d4ed8;
+  --lc-warn-ink: #b45309;
+  --lc-bad-ink: #991b1b;
+  --lc-glow-1: rgba(79, 70, 229, 0.08);
+  --lc-glow-2: rgba(14, 165, 233, 0.07);
+  --lc-ink: #0f172a;
+  --lc-ink-2: #475569;
+  --lc-ink-3: #94a3b8;
+  --lc-line: #e2e8f0;
+
+  --lc-brand: #4f46e5;
+  --lc-brand-dark: #4338ca;
+  --lc-brand-soft: #eef2ff;
+
+  --lc-ok: #16a34a;
+  --lc-ok-soft: #dcfce7;
+  --lc-info: #2563eb;
+  --lc-info-soft: #dbeafe;
+  --lc-warn: #f59e0b;
+  --lc-warn-soft: #fef3c7;
+  --lc-bad: #dc2626;
+  --lc-bad-soft: #fee2e2;
+
+  --lc-skel-a: #eef2f7;
+  --lc-skel-b: #f8fafc;
+  --lc-radius: 14px;
+  --lc-radius-sm: 10px;
+  --lc-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --lc-font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--lc-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--lc-ink);
+  background:
+    radial-gradient(900px 400px at 100% -10%, var(--lc-glow-1), transparent 60%),
+    radial-gradient(700px 320px at -10% 0%, var(--lc-glow-2), transparent 60%),
+    var(--lc-bg);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: var(--lc-brand);
+}
+
+/* ---------- Contenedor y encabezado de página ---------- */
+.lc-page {
+  width: min(1200px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1.75rem 0 3rem;
+  animation: lc-aparece 0.35s ease both;
+}
+
+.lc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lc-head h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lc-head p {
+  margin-top: 0.25rem;
+  color: var(--lc-ink-2);
+}
+
+/* ---------- Tarjetas ---------- */
+.lc-card {
+  background: var(--lc-surface);
+  border: 1px solid var(--lc-line);
+  border-radius: var(--lc-radius);
+  box-shadow: var(--lc-shadow);
+  overflow: hidden;
+}
+
+.lc-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 0.75rem;
+}
+
+.lc-card__head h2 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.lc-card__head small {
+  display: block;
+  color: var(--lc-ink-3);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.lc-card__body {
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+/* ---------- Botones ---------- */
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--lc-radius-sm);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, box-shadow 0.15s, transform 0.05s, border-color 0.15s;
+}
+
+.lc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.lc-btn:focus-visible,
+.lc-input:focus-visible,
+.lc-nav__link:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 2px;
+}
+
+.lc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lc-btn--primary {
+  color: #fff;
+  background: var(--lc-brand);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+.lc-btn--primary:hover:not(:disabled) { background: var(--lc-brand-dark); }
+
+.lc-btn--success {
+  color: #fff;
+  background: var(--lc-ok);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+}
+.lc-btn--success:hover:not(:disabled) { background: #15803d; }
+
+.lc-btn--ghost {
+  color: var(--lc-ink);
+  background: var(--lc-surface);
+  border-color: var(--lc-line);
+}
+.lc-btn--ghost:hover:not(:disabled) { background: var(--lc-surface-2); border-color: var(--lc-line-strong); }
+
+.lc-btn--block { width: 100%; }
+
+.lc-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+.lc-spin {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: lc-gira 0.7s linear infinite;
+}
+
+/* ---------- Avisos ---------- */
+.lc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+}
+.lc-alert--error { color: var(--lc-bad-ink); background: var(--lc-bad-soft); border-color: transparent; }
+.lc-alert--ok { color: var(--lc-ok-ink); background: var(--lc-ok-soft); border-color: transparent; }
+.lc-alert--info { color: var(--lc-info-ink); background: var(--lc-info-soft); border-color: transparent; }
+
+/* ---------- Formularios ---------- */
+.lc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lc-label {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--lc-ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lc-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: var(--lc-ink);
+  background: var(--lc-surface);
+  border: 1px solid var(--lc-line);
+  border-radius: var(--lc-radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lc-input:focus {
+  border-color: var(--lc-brand);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  outline: none;
+}
+.lc-input[readonly] {
+  background: var(--lc-surface-2);
+  color: var(--lc-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Insignias de estado ---------- */
+.lc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  border-radius: 999px;
+  background: var(--lc-surface-2);
+  color: var(--lc-ink-2);
+}
+.lc-chip::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.lc-chip--disponible { color: var(--lc-ok-ink); background: var(--lc-ok-soft); }
+.lc-chip--prestado { color: var(--lc-info-ink); background: var(--lc-info-soft); }
+.lc-chip--reparacion { color: var(--lc-warn-ink); background: var(--lc-warn-soft); }
+
+/* ---------- Esqueleto de carga ---------- */
+.lc-skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--lc-skel-a) 25%, var(--lc-skel-b) 37%, var(--lc-skel-a) 63%);
+  background-size: 400% 100%;
+  animation: lc-brillo 1.3s ease infinite;
+}
+
+/* ---------- Leaflet: pines y ventanas emergentes ---------- */
+.leaflet-container {
+  font-family: var(--lc-font);
+  border-radius: inherit;
+}
+
+.lc-pin-wrap {
+  background: none;
+  border: none;
+}
+
+.lc-pin {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--pin, #64748b);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
+}
+.lc-pin::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+.lc-pin--disponible { --pin: #16a34a; }
+.lc-pin--prestado { --pin: #2563eb; }
+.lc-pin--reparacion { --pin: #f59e0b; }
+.lc-pin--actual { --pin: #4f46e5; }
+.lc-pin--actual::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 2px solid rgba(79, 70, 229, 0.45);
+  animation: lc-pulso 1.8s ease-out infinite;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+}
+.leaflet-popup-content {
+  margin: 0.8rem 1rem;
+  line-height: 1.45;
+}
+.lc-popup strong { display: block; font-size: 0.95rem; }
+.lc-popup span.serie { color: var(--lc-ink-3); font-size: 0.8rem; display: block; margin-bottom: 0.4rem; }
+
+/* ---------- Leaflet en tema oscuro ---------- */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--lc-surface);
+  color: var(--lc-ink);
+}
+.leaflet-bar a {
+  background: var(--lc-surface);
+  color: var(--lc-ink);
+  border-color: var(--lc-line);
+}
+
+/* ---------- Tema oscuro ---------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --lc-bg: #0b1020;
+  --lc-surface: #121a30;
+  --lc-surface-2: #182340;
+  --lc-ink: #e8ecf8;
+  --lc-ink-2: #aab4cf;
+  --lc-ink-3: #7b86a6;
+  --lc-line: #243153;
+  --lc-line-strong: #34456f;
+  --lc-nav-bg: rgba(11, 16, 32, 0.8);
+  --lc-brand: #818cf8;
+  --lc-brand-dark: #6366f1;
+  --lc-brand-soft: rgba(129, 140, 248, 0.16);
+  --lc-ok: #22c55e;
+  --lc-ok-soft: rgba(34, 197, 94, 0.16);
+  --lc-ok-ink: #86efac;
+  --lc-info: #60a5fa;
+  --lc-info-soft: rgba(96, 165, 250, 0.16);
+  --lc-info-ink: #93c5fd;
+  --lc-warn: #fbbf24;
+  --lc-warn-soft: rgba(251, 191, 36, 0.16);
+  --lc-warn-ink: #fcd34d;
+  --lc-bad: #f87171;
+  --lc-bad-soft: rgba(248, 113, 113, 0.16);
+  --lc-bad-ink: #fca5a5;
+  --lc-glow-1: rgba(99, 102, 241, 0.2);
+  --lc-glow-2: rgba(14, 165, 233, 0.12);
+  --lc-skel-a: #182340;
+  --lc-skel-b: #223157;
+  --lc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme='dark'] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+:root[data-theme='dark'] .lc-btn--primary { color: #0b1020; }
+:root[data-theme='dark'] .burbuja--yo { color: #0b1020; }
+
+/* ---------- Animaciones ---------- */
+@keyframes lc-aparece {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lc-gira { to { transform: rotate(360deg); } }
+@keyframes lc-brillo { to { background-position: -135% 0; } }
+@keyframes lc-pulso {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

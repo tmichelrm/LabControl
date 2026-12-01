@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { TemaService } from './Servicios/tema';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 //import { RouterOutlet } from '@angular/router';
 
@@ -9,5 +10,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly tema = inject(TemaService);
   protected readonly title = signal('app-escuela');
 }

@@ -1,0 +1,83 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Asistente inteligente</h1>
+      <p>Analiza sus datos en el navegador: detecta riesgos, pronostica la demanda y responde preguntas.</p>
+    </div>
+    <button class="lc-btn lc-btn--ghost" type="button" (click)="recargar()" [disabled]="cargando()">
+      @if (cargando()) { <span class="lc-spin" aria-hidden="true"></span> Analizando… } @else { Volver a analizar }
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+
+  <div class="rejilla">
+    <article class="lc-card chat">
+      <div class="lc-card__head">
+        <h2>Pregúntele al asistente <small>Entiende frases como «¿qué equipos están en reparación?»</small></h2>
+        <span class="lc-chip lc-chip--disponible">Local · sin enviar datos</span>
+      </div>
+
+      <div id="chatLista" class="chat__lista" aria-live="polite">
+        @for (m of mensajes(); track $index) {
+          <div class="burbuja" [class.burbuja--yo]="m.autor === 'yo'">
+            <p>{{ m.texto }}</p>
+            @if (m.lista?.length) {
+              <ul>
+                @for (it of m.lista; track $index) { <li>{{ it }}</li> }
+              </ul>
+            }
+          </div>
+        }
+        @if (pensando()) {
+          <div class="burbuja"><span class="puntos" aria-label="Escribiendo"><i></i><i></i><i></i></span></div>
+        }
+      </div>
+
+      <div class="chat__sugerencias">
+        @for (s of sugerencias; track s) {
+          <button type="button" class="sug" (click)="enviar(s)" [disabled]="cargando()">{{ s }}</button>
+        }
+      </div>
+
+      <form class="chat__form" (ngSubmit)="enviar()">
+        <input
+          class="lc-input"
+          name="pregunta"
+          [(ngModel)]="pregunta"
+          placeholder="Escriba su pregunta…"
+          autocomplete="off"
+          [disabled]="cargando()"
+          aria-label="Pregunta al asistente"
+        />
+        <button class="lc-btn lc-btn--primary" type="submit" [disabled]="cargando() || !pregunta.trim()">Enviar</button>
+      </form>
+    </article>
+
+    <div class="columna">
+      <article class="lc-card">
+        <div class="lc-card__head"><h2>Recomendaciones <small>Generadas con reglas sobre sus datos</small></h2></div>
+        <div class="lc-card__body hallazgos">
+          @if (cargando()) {
+            <div class="lc-skeleton esq"></div><div class="lc-skeleton esq"></div><div class="lc-skeleton esq"></div>
+          }
+          @for (h of hallazgos(); track $index) {
+            <div class="hallazgo hallazgo--{{ h.nivel }}">
+              <strong>{{ h.titulo }}</strong>
+              <span>{{ h.detalle }}</span>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="lc-card">
+        <div class="lc-card__head"><h2>Pronóstico de préstamos <small>Regresión lineal a 3 periodos</small></h2></div>
+        <div class="lc-card__body caja-pron">
+          <canvas id="chartPronostico"></canvas>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
