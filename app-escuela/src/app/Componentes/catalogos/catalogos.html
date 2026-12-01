@@ -1,0 +1,136 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Categorías y usuarios</h1>
+      <p>Dé de alta las categorías de equipos y las personas que pueden pedir préstamos.</p>
+    </div>
+    <a class="lc-btn lc-btn--ghost" routerLink="/equipos">Agregar equipos</a>
+  </div>
+
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+
+  <div class="columnas">
+    <!-- ================= Categorías ================= -->
+    <article class="lc-card">
+      <div class="lc-card__head">
+        <h2>Categorías <small>{{ categorias().length }} registradas</small></h2>
+      </div>
+      <div class="lc-card__body bloque">
+        @if (errorCategoria()) {
+          <div class="lc-alert lc-alert--error" role="alert">{{ errorCategoria() }}</div>
+        }
+        @if (mensajeCategoria()) {
+          <div class="lc-alert lc-alert--ok" role="status">{{ mensajeCategoria() }}</div>
+        }
+
+        <div class="lc-field">
+          <label class="lc-label" for="categoria">Nombre de la categoría</label>
+          <input id="categoria" class="lc-input" [(ngModel)]="nombreCategoria" maxlength="80"
+                 placeholder="Ej. Osciloscopios" (keyup.enter)="agregarCategoria()" />
+        </div>
+        <button class="lc-btn lc-btn--success" type="button" (click)="agregarCategoria()"
+                [disabled]="guardandoCategoria()">
+          @if (guardandoCategoria()) {
+            <span class="lc-spin" aria-hidden="true"></span> Guardando…
+          } @else {
+            Agregar categoría
+          }
+        </button>
+
+        @if (cargando()) {
+          <div class="lc-skeleton cargando"></div>
+        } @else if (categorias().length === 0) {
+          <p class="vacio">Todavía no hay categorías.</p>
+        } @else {
+          <ul class="etiquetas" aria-label="Categorías registradas">
+            @for (c of categorias(); track c.id) {
+              <li class="etiqueta">{{ c.nombre }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </article>
+
+    <!-- ================= Usuarios ================= -->
+    <article class="lc-card">
+      <div class="lc-card__head">
+        <h2>Usuarios <small>{{ usuarios().length }} registrados</small></h2>
+      </div>
+      <div class="lc-card__body bloque">
+        @if (errorUsuario()) {
+          <div class="lc-alert lc-alert--error" role="alert">{{ errorUsuario() }}</div>
+        }
+        @if (mensajeUsuario()) {
+          <div class="lc-alert lc-alert--ok" role="status">{{ mensajeUsuario() }}</div>
+        }
+
+        <div class="dos">
+          <div class="lc-field">
+            <label class="lc-label" for="noControl">No. de control</label>
+            <input id="noControl" class="lc-input" [(ngModel)]="noControl" maxlength="10"
+                   placeholder="Ej. 21370001" />
+          </div>
+          <div class="lc-field">
+            <label class="lc-label" for="rol">Rol</label>
+            <select id="rol" class="lc-input" [(ngModel)]="rol">
+              <option value="solicitante">Solicitante</option>
+              <option value="responsable">Responsable</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lc-field">
+          <label class="lc-label" for="nombreUsuario">Nombre</label>
+          <input id="nombreUsuario" class="lc-input" [(ngModel)]="nombreUsuario" maxlength="100"
+                 placeholder="Nombre completo" />
+        </div>
+
+        <div class="lc-field">
+          <label class="lc-label" for="correo">Correo</label>
+          <input id="correo" class="lc-input" type="email" [(ngModel)]="correo" maxlength="150"
+                 placeholder="usuario@correo.com" />
+        </div>
+
+        <button class="lc-btn lc-btn--success" type="button" (click)="agregarUsuario()"
+                [disabled]="guardandoUsuario()">
+          @if (guardandoUsuario()) {
+            <span class="lc-spin" aria-hidden="true"></span> Guardando…
+          } @else {
+            Agregar usuario
+          }
+        </button>
+
+        @if (cargando()) {
+          <div class="lc-skeleton cargando"></div>
+        } @else if (usuarios().length === 0) {
+          <p class="vacio">Todavía no hay usuarios.</p>
+        } @else {
+          <div class="tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>No. control</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (u of usuarios(); track u.id) {
+                  <tr>
+                    <td class="nombre">{{ u.nombre }}</td>
+                    <td class="serie">{{ u.noControl }}</td>
+                    <td>{{ u.correo }}</td>
+                    <td>{{ u.rol }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+</section>

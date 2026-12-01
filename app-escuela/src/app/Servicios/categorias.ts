@@ -15,4 +15,8 @@ export class CategoriasService {
   listar() {
     return this.http.get<Categoria[]>(this.base);
   }
+
+  crear(nombre: string) {
+    return this.http.post<Categoria>(this.base, { nombre });
+  }
 }

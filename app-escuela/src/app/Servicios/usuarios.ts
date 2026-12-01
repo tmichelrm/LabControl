@@ -10,6 +10,14 @@ export interface Usuario {
   rol: string;
 }
 
+/** Datos para dar de alta un usuario (el id lo asigna la base de datos). */
+export interface UsuarioNuevo {
+  noControl: string;
+  nombre: string;
+  correo: string;
+  rol: 'solicitante' | 'responsable';
+}
+
 @Injectable({ providedIn: 'root' })
 export class UsuariosService {
   private readonly http = inject(HttpClient);
@@ -17,5 +25,9 @@ export class UsuariosService {
 
   listar() {
     return this.http.get<Usuario[]>(this.base);
+  }
+
+  crear(usuario: UsuarioNuevo) {
+    return this.http.post<Usuario>(this.base, usuario);
   }
 }
