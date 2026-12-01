@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { TemaService } from './Servicios/tema';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-//import { RouterOutlet } from '@angular/router';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet],

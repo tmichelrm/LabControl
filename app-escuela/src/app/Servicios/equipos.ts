@@ -12,6 +12,14 @@ export interface Equipo {
   longitud?: number | null;
 }
 
+/** Datos para dar de alta un equipo (el id lo asigna la base de datos). */
+export interface EquipoNuevo {
+  numeroSerie: string;
+  nombre: string;
+  estado: 'disponible' | 'reparacion';
+  idCategoria: number;
+}
+
 export interface EquipoUbicacion {
   id: number;
   nombre: string;
@@ -26,6 +34,10 @@ export class EquiposService {
 
   listar() {
     return this.http.get<Equipo[]>(this.base);
+  }
+
+  crear(equipo: EquipoNuevo) {
+    return this.http.post<Equipo>(this.base, equipo);
   }
 
   conUbicacion() {

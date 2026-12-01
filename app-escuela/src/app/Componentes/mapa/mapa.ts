@@ -49,7 +49,7 @@ export class Mapa implements AfterViewInit, OnDestroy {
   protected readonly mensaje = signal('');
   protected readonly latitud = signal<number | null>(null);
   protected readonly longitud = signal<number | null>(null);
-  protected equipoSeleccionedo: number | null = null;
+  protected equipoSeleccionado: number | null = null;
 
   private mapa?: L.Map;
   private capaMarcadores?: L.LayerGroup;
@@ -102,7 +102,7 @@ export class Mapa implements AfterViewInit, OnDestroy {
     this.error.set('');
     this.mensaje.set('');
 
-    if (this.equipoSeleccionedo == null) {
+    if (this.equipoSeleccionado == null) {
       this.error.set('Seleccione un equipo');
       return;
     }
@@ -117,7 +117,7 @@ export class Mapa implements AfterViewInit, OnDestroy {
     this.guardando.set(true);
     try {
       await firstValueFrom(
-        this.equiposApi.actualizarUbicacion(this.equipoSeleccionedo, lat, lng),
+        this.equiposApi.actualizarUbicacion(this.equipoSeleccionado, lat, lng),
       );
       this.mensaje.set('Ubicación guardada en la API');
       await this.cargarEquipos();

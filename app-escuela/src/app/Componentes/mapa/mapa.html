@@ -26,7 +26,7 @@
       <div class="lc-card__body panel__cuerpo">
         <div class="lc-field">
           <label class="lc-label" for="equipo">Equipo</label>
-          <select id="equipo" class="lc-input" [(ngModel)]="equipoSeleccionedo" [disabled]="cargando()">
+          <select id="equipo" class="lc-input" [(ngModel)]="equipoSeleccionado" [disabled]="cargando()">
             <option [ngValue]="null">Seleccione un equipo</option>
             @for (e of equipos(); track e.id) {
               <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>

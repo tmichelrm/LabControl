@@ -1,0 +1,65 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Solicitar préstamo</h1>
+      <p>Elija un equipo disponible, quién lo solicita y cuándo sale del laboratorio.</p>
+    </div>
+    <a class="lc-btn lc-btn--ghost" routerLink="/equipos">Ver equipos</a>
+  </div>
+
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+  @if (mensaje()) {
+    <div class="lc-alert lc-alert--ok" role="status">{{ mensaje() }}</div>
+  }
+
+  <article class="lc-card formulario-caja">
+    <div class="lc-card__head">
+      <h2>Datos del préstamo <small>{{ disponibles().length }} equipos disponibles</small></h2>
+    </div>
+
+    <div class="lc-card__body formulario">
+      @if (!cargando() && !hayDisponibles()) {
+        <div class="lc-alert lc-alert--info" role="status">
+          Por ahora no hay equipos disponibles para prestar. Revise la lista de
+          <a routerLink="/equipos">equipos</a>.
+        </div>
+      }
+
+      <div class="lc-field">
+        <label class="lc-label" for="equipo">Equipo</label>
+        <select id="equipo" class="lc-input" [(ngModel)]="idEquipo" [disabled]="cargando()">
+          <option [ngValue]="null">Seleccione un equipo disponible</option>
+          @for (e of disponibles(); track e.id) {
+            <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="lc-field">
+        <label class="lc-label" for="usuario">Solicitante</label>
+        <select id="usuario" class="lc-input" [(ngModel)]="idUsuario" [disabled]="cargando()">
+          <option [ngValue]="null">Seleccione una persona</option>
+          @for (u of usuarios(); track u.id) {
+            <option [ngValue]="u.id">{{ u.nombre }} ({{ u.noControl }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="lc-field">
+        <label class="lc-label" for="salida">Fecha y hora de salida</label>
+        <input id="salida" class="lc-input" type="datetime-local" [(ngModel)]="fechaSalida" />
+      </div>
+
+      <button class="lc-btn lc-btn--primary" type="button" (click)="solicitar()"
+              [disabled]="enviando() || cargando() || !hayDisponibles()">
+        @if (enviando()) {
+          <span class="lc-spin" aria-hidden="true"></span> Enviando…
+        } @else {
+          Solicitar préstamo
+        }
+      </button>
+    </div>
+  </article>
+</section>
