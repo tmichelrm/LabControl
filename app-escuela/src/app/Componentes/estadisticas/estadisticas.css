@@ -1,0 +1,7 @@
+.chart-box {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  min-height: 280px;
+}

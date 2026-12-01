@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">Estadísticas del laboratorio</h1>
+    <p class="text-muted mb-0">Datos desde la API para las 3 gráficas del cotejo.</p>
+  </div>
+  <button class="btn btn-outline-primary" type="button" (click)="recargar()" [disabled]="cargando()">
+    Actualizar
+  </button>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (cargando()) {
+  <div class="text-muted">Cargando reportes...</div>
+}
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="chart-box">
+      <canvas id="chartEstados"></canvas>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="chart-box">
+      <canvas id="chartPrestamos"></canvas>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="chart-box">
+      <canvas id="chartFallas"></canvas>
+    </div>
+  </div>
+</div>

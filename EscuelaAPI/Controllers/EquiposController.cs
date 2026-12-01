@@ -30,6 +30,27 @@ namespace EscuelaAPI.Controllers
                 .ToListAsync();
         }
 
+        // Equipos que ya tienen coordenadas (para el mapa)
+        [HttpGet("ConUbicacion")]
+        public async Task<ActionResult> GetEquiposConUbicacion()
+        {
+            var datos = await db.Equipos.AsNoTracking()
+                .Where(e => e.Latitud != null && e.Longitud != null)
+                .Select(e => new
+                {
+                    e.Id,
+                    e.NumeroSerie,
+                    e.Nombre,
+                    e.Estado,
+                    e.IdCategoria,
+                    e.Latitud,
+                    e.Longitud
+                })
+                .ToListAsync();
+
+            return Ok(datos);
+        }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Equipos>> GetEquipo(int id)
         {
@@ -42,6 +63,57 @@ namespace EscuelaAPI.Controllers
 
             return equipo;
         }
+
+        [HttpGet("{id}/ubicacion")]
+        public async Task<ActionResult> GetUbicacion(int id)
+        {
+            var equipo = await db.Equipos.AsNoTracking()
+                .Where(e => e.Id == id)
+                .Select(e => new
+                {
+                    e.Id,
+                    e.Nombre,
+                    e.Latitud,
+                    e.Longitud
+                })
+                .FirstOrDefaultAsync();
+
+            if (equipo is null)
+                return NotFound();
+
+            return Ok(equipo);
+        }
+
+        // Guarda lat/lng que vienen del navegador (geolocalizacion / mapa)
+        [HttpPut("{id}/ubicacion")]
+        public async Task<ActionResult> ActualizarUbicacion(int id, [FromBody] UbicacionDto ubicacion)
+        {
+            if (ubicacion.Latitud is null || ubicacion.Longitud is null)
+                return BadRequest("Latitud y longitud son obligatorias");
+
+            if (ubicacion.Latitud < -90 || ubicacion.Latitud > 90)
+                return BadRequest("Latitud fuera de rango");
+
+            if (ubicacion.Longitud < -180 || ubicacion.Longitud > 180)
+                return BadRequest("Longitud fuera de rango");
+
+            var equipo = await db.Equipos.FindAsync(id);
+            if (equipo is null)
+                return NotFound();
+
+            equipo.Latitud = ubicacion.Latitud;
+            equipo.Longitud = ubicacion.Longitud;
+            await db.SaveChangesAsync();
+
+            return Ok(new
+            {
+                equipo.Id,
+                equipo.Nombre,
+                equipo.Latitud,
+                equipo.Longitud
+            });
+        }
+
 
         [HttpPost]
         public async Task<ActionResult<Equipos>> Crear(Equipos equipo)
@@ -103,5 +175,11 @@ namespace EscuelaAPI.Controllers
 
             return NoContent();
         }
+    }
+
+    public class UbicacionDto
+    {
+        public decimal? Latitud { get; set; }
+        public decimal? Longitud { get; set; }
     }
 }
