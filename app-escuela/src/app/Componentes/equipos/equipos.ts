@@ -30,7 +30,6 @@ export class Equipos implements OnInit {
   protected readonly error = signal('');
   protected readonly mensaje = signal('');
 
-  // Filtros de la lista
   protected readonly soloDisponibles = signal(true);
   protected readonly busqueda = signal('');
 
@@ -50,11 +49,13 @@ export class Equipos implements OnInit {
     });
   });
 
-  // Formulario "Agregar equipo"
   protected nombre = '';
   protected numeroSerie = '';
   protected idCategoria: number | null = null;
-  protected estado: 'disponible' | 'reparacion' = 'disponible';
+  protected estado: 'disponible' | 'reparacion' | 'prestado' = 'disponible';
+  protected editandoId: number | null = null;
+  private latitudEdicion: number | null = null;
+  private longitudEdicion: number | null = null;
 
   ngOnInit(): void {
     void this.cargar();
@@ -72,12 +73,16 @@ export class Equipos implements OnInit {
     return this.categorias().find((c) => c.id === id)?.nombre ?? '—';
   }
 
+  protected edificioCategoria(id: number): string {
+    return this.categorias().find((c) => c.id === id)?.edificio ?? '';
+  }
+
   protected async cargar(): Promise<void> {
     this.cargando.set(true);
     this.error.set('');
     try {
       const [equipos, categorias] = await Promise.all([
-        firstValueFrom(this.equiposApi.listar()),
+        firstValueFrom(this.equiposApi.conCategoria()),
         firstValueFrom(this.categoriasApi.listar()),
       ]);
       this.equipos.set(equipos);
@@ -106,24 +111,87 @@ export class Equipos implements OnInit {
 
     this.guardando.set(true);
     try {
-      const creado = await firstValueFrom(
-        this.equiposApi.crear({
-          nombre,
-          numeroSerie: serie,
-          idCategoria: this.idCategoria,
-          estado: this.estado,
-        }),
-      );
-      this.mensaje.set(`Equipo «${creado.nombre}» agregado al inventario.`);
-      this.nombre = '';
-      this.numeroSerie = '';
-      this.idCategoria = null;
-      this.estado = 'disponible';
+      if (this.editandoId != null) {
+        await firstValueFrom(
+          this.equiposApi.actualizar({
+            id: this.editandoId,
+            nombre,
+            numeroSerie: serie,
+            idCategoria: this.idCategoria,
+            estado: this.estado,
+            latitud: this.latitudEdicion,
+            longitud: this.longitudEdicion,
+          }),
+        );
+        this.mensaje.set(`Equipo «${nombre}» actualizado.`);
+        this.cancelarEdicion();
+      } else {
+        if (this.estado === 'prestado') {
+          this.error.set('Un equipo nuevo no puede nacer prestado.');
+          this.guardando.set(false);
+          return;
+        }
+        const creado = await firstValueFrom(
+          this.equiposApi.crear({
+            nombre,
+            numeroSerie: serie,
+            idCategoria: this.idCategoria,
+            estado: this.estado,
+          }),
+        );
+        this.mensaje.set(`Equipo «${creado.nombre}» agregado al inventario.`);
+        this.nombre = '';
+        this.numeroSerie = '';
+        this.idCategoria = null;
+        this.estado = 'disponible';
+      }
       await this.cargar();
     } catch (e: unknown) {
       this.error.set(mensajeError(e as never));
     } finally {
       this.guardando.set(false);
+    }
+  }
+
+  protected async editar(id: number): Promise<void> {
+    this.error.set('');
+    this.mensaje.set('');
+    try {
+      const equipo = await firstValueFrom(this.equiposApi.obtener(id));
+      this.editandoId = equipo.id;
+      this.nombre = equipo.nombre;
+      this.numeroSerie = equipo.numeroSerie;
+      this.idCategoria = equipo.idCategoria;
+      this.estado = equipo.estado === 'prestado' || equipo.estado === 'reparacion'
+        ? equipo.estado
+        : 'disponible';
+      this.latitudEdicion = equipo.latitud ?? null;
+      this.longitudEdicion = equipo.longitud ?? null;
+    } catch (e: unknown) {
+      this.error.set(mensajeError(e as never));
+    }
+  }
+
+  protected cancelarEdicion(): void {
+    this.editandoId = null;
+    this.nombre = '';
+    this.numeroSerie = '';
+    this.idCategoria = null;
+    this.estado = 'disponible';
+    this.latitudEdicion = null;
+    this.longitudEdicion = null;
+  }
+
+  protected async eliminar(equipo: Equipo): Promise<void> {
+    if (!confirm(`¿Eliminar «${equipo.nombre}»?`)) return;
+    this.error.set('');
+    try {
+      await firstValueFrom(this.equiposApi.eliminar(equipo.id));
+      if (this.editandoId === equipo.id) this.cancelarEdicion();
+      this.mensaje.set(`Equipo «${equipo.nombre}» eliminado.`);
+      await this.cargar();
+    } catch (e: unknown) {
+      this.error.set(mensajeError(e as never));
     }
   }
 }

@@ -5,7 +5,6 @@ import { environment } from '../../environments/environment';
 export interface PrestamoNuevo {
   idEquipo: number;
   idUsuario: number;
-  /** Fecha y hora local, formato "2026-12-01T10:30:00" */
   fechaSalida: string;
 }
 
@@ -25,4 +24,29 @@ export class PrestamosService {
   crear(prestamo: PrestamoNuevo) {
     return this.http.post<Prestamo>(this.base, prestamo);
   }
+
+  listar() {
+    return this.http.get<Prestamo[]>(this.base);
+  }
+
+  detalle() {
+    return this.http.get<PrestamoDetalle[]>(`${this.base}/PrestamosDetalle`);
+  }
+
+  obtener(id: number) {
+    return this.http.get<PrestamoDetalle>(`${this.base}/${id}`);
+  }
+
+  actualizar(prestamo: Prestamo) {
+    return this.http.put<void>(`${this.base}/${prestamo.id}`, prestamo);
+  }
+
+  eliminar(id: number) {
+    return this.http.delete<void>(`${this.base}/${id}`);
+  }
+}
+
+export interface PrestamoDetalle extends Prestamo {
+  idEquipoNavigation?: { id: number; nombre: string; numeroSerie: string } | null;
+  idUsuarioNavigation?: { id: number; nombre: string; noControl: string } | null;
 }

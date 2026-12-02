@@ -1,0 +1,7 @@
+.tabla-caja { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--lc-line); text-align: left; }
+.nombre { font-weight: 600; }
+.serie { color: var(--lc-ink-2); }
+.vacio { color: var(--lc-ink-2); }
+.cargando { height: 120px; }

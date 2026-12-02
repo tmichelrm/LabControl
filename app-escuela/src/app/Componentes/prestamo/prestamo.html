@@ -29,13 +29,21 @@
 
       <div class="lc-field">
         <label class="lc-label" for="equipo">Equipo</label>
-        <select id="equipo" class="lc-input" [(ngModel)]="idEquipo" [disabled]="cargando()">
+        <select id="equipo" class="lc-input" [(ngModel)]="idEquipo" (ngModelChange)="alElegirEquipo()" [disabled]="cargando()">
           <option [ngValue]="null">Seleccione un equipo disponible</option>
           @for (e of disponibles(); track e.id) {
             <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>
           }
         </select>
       </div>
+
+      @if (categoriaElegida(); as cat) {
+        <div class="lc-alert lc-alert--info" role="status">
+          Recoge «{{ equipoElegido()?.nombre }}» en <strong>{{ cat.edificio || cat.nombre }}</strong>.
+          El mapa marca ese edificio del Tec.
+        </div>
+      }
+      <div id="mapaPrestamo" class="mapa-prestamo"></div>
 
       <div class="lc-field">
         <label class="lc-label" for="usuario">Solicitante</label>

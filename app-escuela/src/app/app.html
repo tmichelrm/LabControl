@@ -1,6 +1,6 @@
 <header class="lc-nav">
   <div class="lc-nav__inner">
-    <a class="lc-brand" routerLink="/estadisticas" aria-label="LabControl, ir al inicio">
+    <a class="lc-brand" routerLink="/inicio" aria-label="LabControl, ir al inicio">
       <span class="lc-brand__logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3" />
@@ -11,6 +11,7 @@
     </a>
 
     <nav class="lc-nav__links" aria-label="Principal">
+      <a class="lc-nav__link" routerLink="/inicio" routerLinkActive="activo">Inicio</a>
       <a class="lc-nav__link" routerLink="/estadisticas" routerLinkActive="activo">
         <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 3v18h18" /><path d="M7 15v-4M12 15V7M17 15v-6" />
@@ -29,6 +30,9 @@
         </svg>
         Préstamo
       </a>
+      <a class="lc-nav__link" routerLink="/devoluciones" routerLinkActive="activo">Devolver</a>
+      <a class="lc-nav__link" routerLink="/historial" routerLinkActive="activo">Historial</a>
+      <a class="lc-nav__link" routerLink="/incidencias" routerLinkActive="activo">Fallas</a>
       <a class="lc-nav__link" routerLink="/catalogos" routerLinkActive="activo">
         <svg class="lc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" />

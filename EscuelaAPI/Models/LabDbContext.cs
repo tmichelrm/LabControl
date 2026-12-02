@@ -40,6 +40,11 @@ public partial class LabDbContext : DbContext
             entity.Property(e => e.Nombre)
                 .HasMaxLength(80)
                 .IsUnicode(false);
+            entity.Property(e => e.Edificio)
+                .HasMaxLength(120)
+                .IsUnicode(false);
+            entity.Property(e => e.Latitud).HasColumnType("decimal(9, 6)");
+            entity.Property(e => e.Longitud).HasColumnType("decimal(9, 6)");
         });
 
         modelBuilder.Entity<Equipos>(entity =>

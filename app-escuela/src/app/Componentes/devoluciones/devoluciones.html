@@ -1,0 +1,49 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Devoluciones</h1>
+      <p>Préstamos que todavía no tienen fecha de regreso.</p>
+    </div>
+    <button class="lc-btn lc-btn--ghost" type="button" (click)="cargar()">Actualizar</button>
+  </div>
+
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+  @if (mensaje()) {
+    <div class="lc-alert lc-alert--ok" role="status">{{ mensaje() }}</div>
+  }
+
+  <article class="lc-card">
+    <div class="lc-card__body">
+      @if (cargando()) {
+        <div class="lc-skeleton cargando"></div>
+      } @else if (prestamos().length === 0) {
+        <p class="vacio">No hay equipos prestados.</p>
+      } @else {
+        <div class="tabla-caja">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th>Solicitante</th>
+                <th>Salida</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of prestamos(); track p.id) {
+                <tr>
+                  <td class="nombre">{{ p.idEquipoNavigation?.nombre ?? ('Equipo ' + p.idEquipo) }}</td>
+                  <td>{{ p.idUsuarioNavigation?.nombre ?? ('Usuario ' + p.idUsuario) }}</td>
+                  <td class="serie">{{ p.fechaSalida }}</td>
+                  <td><button class="lc-btn lc-btn--primary" type="button" (click)="devolver(p.id)">Devolver</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </article>
+</section>

@@ -1,0 +1,35 @@
+.estado {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--lc-surface-2);
+}
+.estado[data-estado='conectado'] { color: #15803d; }
+.estado[data-estado='error'],
+.estado[data-estado='cerrado'] { color: #b91c1c; }
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.avisos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.avisos li {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--lc-line);
+  border-radius: 0.6rem;
+}
+.avisos li[data-tipo='falla'] { border-color: #fecaca; }
+.avisos strong { margin-right: 0.5rem; }
+
+.vacio { color: var(--lc-ink-2); }

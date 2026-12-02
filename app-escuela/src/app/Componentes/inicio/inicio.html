@@ -1,0 +1,36 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Inicio del laboratorio</h1>
+      <p>Avisos en vivo de préstamos, devoluciones y fallas críticas.</p>
+    </div>
+    <span class="estado" [attr.data-estado]="hub.estado()">{{ textoEstado() }}</span>
+  </div>
+
+  <div class="atajos">
+    <a class="lc-btn lc-btn--primary" routerLink="/prestamos">Solicitar préstamo</a>
+    <a class="lc-btn lc-btn--ghost" routerLink="/devoluciones">Devolver</a>
+    <a class="lc-btn lc-btn--ghost" routerLink="/incidencias">Reportar falla</a>
+    <a class="lc-btn lc-btn--ghost" routerLink="/historial">Historial</a>
+  </div>
+
+  <article class="lc-card">
+    <div class="lc-card__head">
+      <h2>Avisos <small>SignalR</small></h2>
+    </div>
+    <div class="lc-card__body">
+      @if (hub.avisos().length === 0) {
+        <p class="vacio">Cuando alguien pida un equipo, lo devuelva o reporte una falla crítica, el aviso aparece aquí.</p>
+      } @else {
+        <ul class="avisos">
+          @for (aviso of hub.avisos(); track $index) {
+            <li [attr.data-tipo]="aviso.tipo">
+              <strong>{{ aviso.hora }}</strong>
+              {{ aviso.texto }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </article>
+</section>

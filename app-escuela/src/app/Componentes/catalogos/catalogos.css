@@ -35,6 +35,24 @@
   background: var(--lc-brand-soft);
   border-radius: 999px;
 }
+.etiqueta.boton {
+  border: 0;
+  cursor: pointer;
+}
+.etiqueta.boton:hover { filter: brightness(0.95); }
+
+.mapa-categoria {
+  height: 220px;
+  width: 100%;
+  border: 1px solid var(--lc-line);
+  border-radius: 0.5rem;
+}
+
+.ayuda {
+  margin: 0;
+  color: var(--lc-ink-2);
+  font-size: 0.9rem;
+}
 
 .tabla-caja { overflow-x: auto; }
 

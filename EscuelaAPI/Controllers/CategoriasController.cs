@@ -36,6 +36,18 @@ namespace EscuelaAPI.Controllers
         [HttpPost]
         public async Task<ActionResult<Categorias>> Crear(Categorias categoria)
         {
+            if (string.IsNullOrWhiteSpace(categoria.Edificio))
+                return BadRequest("Indica el edificio donde está esta categoría");
+
+            if (categoria.Latitud is null || categoria.Longitud is null)
+                return BadRequest("Indica la ubicación del edificio en el mapa");
+
+            if (categoria.Latitud < -90 || categoria.Latitud > 90)
+                return BadRequest("Latitud fuera de rango");
+
+            if (categoria.Longitud < -180 || categoria.Longitud > 180)
+                return BadRequest("Longitud fuera de rango");
+
             if (await db.Categorias.AnyAsync(c => c.Nombre == categoria.Nombre))
                 return Conflict("Ya existe una categoria con ese nombre");
 

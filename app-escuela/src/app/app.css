@@ -42,8 +42,11 @@
 
 .lc-nav__links {
   display: flex;
+  flex: 1;
+  min-width: 0;
   gap: 0.25rem;
   padding: 0.25rem;
+  overflow-x: auto;
   background: var(--lc-surface-2);
   border-radius: 12px;
 }
