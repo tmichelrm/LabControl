@@ -17,7 +17,6 @@ const ETIQUETA_ESTADO: Record<string, string> = {
   reparacion: 'En reparación',
 };
 
-// Evita inyectar HTML en los popups con datos que vienen de la API
 const esc = (t: unknown) =>
   String(t ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string,
@@ -142,7 +141,6 @@ export class Mapa implements AfterViewInit, OnDestroy {
       shadowSize: [41, 41],
     });
 
-    // Mismas coords de tus prácticas Leaflet (Unidad II)
     this.mapa = L.map('mapaLab').setView([19.883692116523605, -97.39338070974249], 13);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -159,15 +157,32 @@ export class Mapa implements AfterViewInit, OnDestroy {
     });
   }
 
+  protected async alElegirEquipo(): Promise<void> {
+    const id = this.equipoSeleccionado;
+    if (id == null) return;
+    try {
+      const ubicacion = await firstValueFrom(this.equiposApi.obtenerUbicacion(id));
+      if (ubicacion.latitud == null || ubicacion.longitud == null) return;
+      const lat = Number(ubicacion.latitud);
+      const lng = Number(ubicacion.longitud);
+      this.latitud.set(lat);
+      this.longitud.set(lng);
+      this.mostrarMarcadorActual(lat, lng, ubicacion.nombre);
+    } catch (e: unknown) {
+      this.error.set(mensajeError(e as never));
+    }
+  }
+
   private async cargarEquipos(): Promise<void> {
     this.cargando.set(true);
     this.error.set('');
     try {
-      const lista = await firstValueFrom(this.equiposApi.listar());
+      const [lista, ubicados] = await Promise.all([
+        firstValueFrom(this.equiposApi.listar()),
+        firstValueFrom(this.equiposApi.conUbicacion()),
+      ]);
       this.equipos.set(lista);
-      this.pintarEquiposEnMapa(
-        lista.filter((e) => e.latitud != null && e.longitud != null),
-      );
+      this.pintarEquiposEnMapa(ubicados);
     } catch (e: unknown) {
       this.error.set(mensajeError(e as never));
     } finally {

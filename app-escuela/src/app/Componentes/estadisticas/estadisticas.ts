@@ -7,7 +7,6 @@ import { ReportesService } from '../../Servicios/reportes';
 
 Chart.register(...registerables);
 
-// Paleta unificada con el resto de la interfaz
 Chart.defaults.font.family = "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif";
 
 const COLOR_ESTADO: Record<string, string> = {
@@ -48,7 +47,6 @@ export class Estadisticas implements AfterViewInit, OnDestroy {
   };
 
   constructor() {
-    // Al cambiar claro/oscuro se vuelven a dibujar las gráficas con la nueva paleta
     effect(() => {
       this.tema.oscuro();
       untracked(() => {

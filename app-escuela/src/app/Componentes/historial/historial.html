@@ -1,0 +1,52 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Historial de préstamos</h1>
+      <p>Todos los préstamos, abiertos y ya devueltos.</p>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+  @if (mensaje()) {
+    <div class="lc-alert lc-alert--ok" role="status">{{ mensaje() }}</div>
+  }
+
+  <article class="lc-card">
+    <div class="lc-card__body">
+      @if (cargando()) {
+        <div class="lc-skeleton cargando"></div>
+      } @else if (prestamos().length === 0) {
+        <p class="vacio">Todavía no hay préstamos.</p>
+      } @else {
+        <div class="tabla-caja">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th>Solicitante</th>
+                <th>Salida</th>
+                <th>Devolución</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of prestamos(); track p.id) {
+                <tr>
+                  <td class="nombre">{{ p.idEquipoNavigation?.nombre ?? ('Equipo ' + p.idEquipo) }}</td>
+                  <td>{{ p.idUsuarioNavigation?.nombre ?? ('Usuario ' + p.idUsuario) }}</td>
+                  <td class="serie">{{ p.fechaSalida }}</td>
+                  <td class="serie">{{ p.fechaDevolucion ?? 'Pendiente' }}</td>
+                  <td>
+                    <button class="lc-btn lc-btn--danger" type="button" (click)="eliminar(p)">Eliminar</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </article>
+</section>

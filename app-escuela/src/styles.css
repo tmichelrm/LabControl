@@ -1,8 +1,3 @@
-/* =========================================================
-   LabControl · estilos globales
-   Sistema de diseño propio (prefijo lc-), sin depender de Bootstrap
-   ========================================================= */
-
 :root {
   color-scheme: light;
   --lc-bg: #f4f6fb;
@@ -73,7 +68,6 @@ a {
   color: var(--lc-brand);
 }
 
-/* ---------- Contenedor y encabezado de página ---------- */
 .lc-page {
   width: min(1200px, 100% - 2rem);
   margin: 0 auto;
@@ -101,7 +95,6 @@ a {
   color: var(--lc-ink-2);
 }
 
-/* ---------- Tarjetas ---------- */
 .lc-card {
   background: var(--lc-surface);
   border: 1px solid var(--lc-line);
@@ -134,7 +127,6 @@ a {
   padding: 0.5rem 1.25rem 1.25rem;
 }
 
-/* ---------- Botones ---------- */
 .lc-btn {
   display: inline-flex;
   align-items: center;
@@ -188,6 +180,12 @@ a {
 }
 .lc-btn--ghost:hover:not(:disabled) { background: var(--lc-surface-2); border-color: var(--lc-line-strong); }
 
+.lc-btn--danger {
+  color: #fff;
+  background: #dc2626;
+}
+.lc-btn--danger:hover:not(:disabled) { background: #b91c1c; }
+
 .lc-btn--block { width: 100%; }
 
 .lc-icon {
@@ -205,7 +203,6 @@ a {
   animation: lc-gira 0.7s linear infinite;
 }
 
-/* ---------- Avisos ---------- */
 .lc-alert {
   display: flex;
   align-items: flex-start;
@@ -220,7 +217,6 @@ a {
 .lc-alert--ok { color: var(--lc-ok-ink); background: var(--lc-ok-soft); border-color: transparent; }
 .lc-alert--info { color: var(--lc-info-ink); background: var(--lc-info-soft); border-color: transparent; }
 
-/* ---------- Formularios ---------- */
 .lc-field {
   display: flex;
   flex-direction: column;
@@ -256,7 +252,6 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Insignias de estado ---------- */
 .lc-chip {
   display: inline-flex;
   align-items: center;
@@ -279,7 +274,6 @@ a {
 .lc-chip--prestado { color: var(--lc-info-ink); background: var(--lc-info-soft); }
 .lc-chip--reparacion { color: var(--lc-warn-ink); background: var(--lc-warn-soft); }
 
-/* ---------- Esqueleto de carga ---------- */
 .lc-skeleton {
   border-radius: 8px;
   background: linear-gradient(90deg, var(--lc-skel-a) 25%, var(--lc-skel-b) 37%, var(--lc-skel-a) 63%);
@@ -287,7 +281,6 @@ a {
   animation: lc-brillo 1.3s ease infinite;
 }
 
-/* ---------- Leaflet: pines y ventanas emergentes ---------- */
 .leaflet-container {
   font-family: var(--lc-font);
   border-radius: inherit;
@@ -340,7 +333,6 @@ a {
 .lc-popup strong { display: block; font-size: 0.95rem; }
 .lc-popup span.serie { color: var(--lc-ink-3); font-size: 0.8rem; display: block; margin-bottom: 0.4rem; }
 
-/* ---------- Leaflet en tema oscuro ---------- */
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   background: var(--lc-surface);
@@ -352,7 +344,6 @@ a {
   border-color: var(--lc-line);
 }
 
-/* ---------- Tema oscuro ---------- */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --lc-bg: #0b1020;
@@ -391,7 +382,6 @@ a {
 :root[data-theme='dark'] .lc-btn--primary { color: #0b1020; }
 :root[data-theme='dark'] .burbuja--yo { color: #0b1020; }
 
-/* ---------- Animaciones ---------- */
 @keyframes lc-aparece {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }

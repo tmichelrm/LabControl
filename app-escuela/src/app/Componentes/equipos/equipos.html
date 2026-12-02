@@ -23,7 +23,7 @@
   <div class="layout">
     <aside class="lc-card">
       <div class="lc-card__head">
-        <h2>Agregar equipo <small>Se guarda en el inventario</small></h2>
+        <h2>{{ editandoId ? 'Editar equipo' : 'Agregar equipo' }} <small>Se guarda en el inventario</small></h2>
       </div>
       <div class="lc-card__body formulario">
         <div class="lc-field">
@@ -43,7 +43,7 @@
           <select id="categoria" class="lc-input" [(ngModel)]="idCategoria" [disabled]="cargando()">
             <option [ngValue]="null">Seleccione una categoría</option>
             @for (c of categorias(); track c.id) {
-              <option [ngValue]="c.id">{{ c.nombre }}</option>
+              <option [ngValue]="c.id">{{ c.nombre }} — {{ c.edificio || 'sin edificio' }}</option>
             }
           </select>
         </div>
@@ -53,16 +53,26 @@
           <select id="estado" class="lc-input" [(ngModel)]="estado">
             <option value="disponible">Disponible</option>
             <option value="reparacion">En reparación</option>
+            @if (editandoId) {
+              <option value="prestado">Prestado</option>
+            }
           </select>
         </div>
 
         <button class="lc-btn lc-btn--success lc-btn--block" type="button" (click)="agregar()" [disabled]="guardando()">
           @if (guardando()) {
             <span class="lc-spin" aria-hidden="true"></span> Guardando…
+          } @else if (editandoId) {
+            Guardar cambios
           } @else {
             Agregar equipo
           }
         </button>
+        @if (editandoId) {
+          <button class="lc-btn lc-btn--ghost lc-btn--block" type="button" (click)="cancelarEdicion()">
+            Cancelar edición
+          </button>
+        }
         <p class="ayuda">La ubicación en el mapa se asigna después, desde la sección Mapa.</p>
       </div>
     </aside>
@@ -111,7 +121,10 @@
                   <tr>
                     <td class="nombre">{{ e.nombre }}</td>
                     <td class="serie">{{ e.numeroSerie }}</td>
-                    <td>{{ nombreCategoria(e.idCategoria) }}</td>
+                    <td>
+                      {{ nombreCategoria(e.idCategoria) }}
+                      <div class="serie">{{ edificioCategoria(e.idCategoria) }}</div>
+                    </td>
                     <td><span [class]="'lc-chip lc-chip--' + clave(e)">{{ etiqueta(e) }}</span></td>
                     <td class="acciones">
                       @if (clave(e) === 'disponible') {
@@ -119,6 +132,8 @@
                           Pedir préstamo
                         </a>
                       }
+                      <button class="lc-btn lc-btn--ghost" type="button" (click)="editar(e.id)">Editar</button>
+                      <button class="lc-btn lc-btn--danger" type="button" (click)="eliminar(e)">Eliminar</button>
                     </td>
                   </tr>
                 }

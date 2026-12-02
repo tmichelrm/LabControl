@@ -1,0 +1,91 @@
+<section class="lc-page">
+  <div class="lc-head">
+    <div>
+      <h1>Fallas de equipos</h1>
+      <p>El borrador se guarda en esta pestaña. Si la marca como crítica, el equipo pasa a reparación.</p>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+  }
+  @if (mensaje()) {
+    <div class="lc-alert lc-alert--ok" role="status">{{ mensaje() }}</div>
+  }
+
+  <div class="layout">
+    <article class="lc-card">
+      <div class="lc-card__head">
+        <h2>{{ editandoId ? 'Editar falla' : 'Reportar falla' }}</h2>
+      </div>
+      <div class="lc-card__body formulario">
+        <div class="lc-field">
+          <label class="lc-label" for="equipo">Equipo</label>
+          <select id="equipo" class="lc-input" [(ngModel)]="idEquipo" (ngModelChange)="guardarBorrador()">
+            <option [ngValue]="null">Seleccione un equipo</option>
+            @for (e of equipos(); track e.id) {
+              <option [ngValue]="e.id">{{ e.nombre }} ({{ e.numeroSerie }})</option>
+            }
+          </select>
+        </div>
+        <div class="lc-field">
+          <label class="lc-label" for="tipo">Categoría de la falla</label>
+          <input id="tipo" class="lc-input" [(ngModel)]="categoriaFalla" maxlength="50" (ngModelChange)="guardarBorrador()" />
+        </div>
+        <div class="lc-field">
+          <label class="lc-label" for="desc">Descripción</label>
+          <textarea id="desc" class="lc-input" rows="4" maxlength="300" [(ngModel)]="descripcion" (ngModelChange)="guardarBorrador()"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="esCritica" (ngModelChange)="guardarBorrador()" />
+          Es crítica
+        </label>
+        <button class="lc-btn lc-btn--success" type="button" (click)="guardar()" [disabled]="guardando()">
+          {{ editandoId ? 'Guardar cambios' : 'Registrar falla' }}
+        </button>
+        @if (editandoId) {
+          <button class="lc-btn lc-btn--ghost" type="button" (click)="cancelar()">Cancelar</button>
+        }
+      </div>
+    </article>
+
+    <article class="lc-card">
+      <div class="lc-card__head">
+        <h2>Registradas <small>{{ incidencias().length }}</small></h2>
+      </div>
+      <div class="lc-card__body">
+        @if (cargando()) {
+          <div class="lc-skeleton cargando"></div>
+        } @else if (incidencias().length === 0) {
+          <p class="vacio">Todavía no hay fallas.</p>
+        } @else {
+          <div class="tabla-caja">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Equipo</th>
+                  <th>Falla</th>
+                  <th>Crítica</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (i of incidencias(); track i.id) {
+                  <tr>
+                    <td class="nombre">{{ nombreEquipo(i) }}</td>
+                    <td>{{ i.categoriaFalla }}<div class="serie">{{ i.descripcion }}</div></td>
+                    <td>{{ i.esCritica ? 'Sí' : 'No' }}</td>
+                    <td class="acciones">
+                      <button class="lc-btn lc-btn--ghost" type="button" (click)="editar(i.id)">Editar</button>
+                      <button class="lc-btn lc-btn--danger" type="button" (click)="eliminar(i)">Eliminar</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+</section>

@@ -12,7 +12,6 @@ export interface Equipo {
   longitud?: number | null;
 }
 
-/** Datos para dar de alta un equipo (el id lo asigna la base de datos). */
 export interface EquipoNuevo {
   numeroSerie: string;
   nombre: string;
@@ -36,12 +35,40 @@ export class EquiposService {
     return this.http.get<Equipo[]>(this.base);
   }
 
+  conCategoria() {
+    return this.http.get<Equipo[]>(`${this.base}/EquiposConCategoria`);
+  }
+
+  obtener(id: number) {
+    return this.http.get<Equipo>(`${this.base}/${id}`);
+  }
+
   crear(equipo: EquipoNuevo) {
     return this.http.post<Equipo>(this.base, equipo);
   }
 
+  actualizar(equipo: Equipo) {
+    return this.http.put<void>(`${this.base}/${equipo.id}`, {
+      id: equipo.id,
+      numeroSerie: equipo.numeroSerie,
+      nombre: equipo.nombre,
+      estado: equipo.estado,
+      idCategoria: equipo.idCategoria,
+      latitud: equipo.latitud ?? null,
+      longitud: equipo.longitud ?? null,
+    });
+  }
+
+  eliminar(id: number) {
+    return this.http.delete<void>(`${this.base}/${id}`);
+  }
+
   conUbicacion() {
     return this.http.get<Equipo[]>(`${this.base}/ConUbicacion`);
+  }
+
+  obtenerUbicacion(id: number) {
+    return this.http.get<EquipoUbicacion>(`${this.base}/${id}/ubicacion`);
   }
 
   actualizarUbicacion(id: number, latitud: number, longitud: number) {

@@ -11,7 +11,9 @@ builder.Services.AddDbContext<LabDbContext>(opciones =>
 
 builder.Services.AddCors(opciones =>
     opciones.AddPolicy("EscuelaPolicy", policy =>
-        policy.WithOrigins("http://localhost:4200")
+        policy.WithOrigins(
+            "http://localhost:4200",
+            "http://192.168.1.90:4200")
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials()
@@ -47,6 +49,7 @@ app.UseStaticFiles();
 app.UseAuthorization();
 
 app.UseCors("EscuelaPolicy");
+app.UseWebSockets();
 
 app.MapControllers();
 app.MapHub<LabHub>("/hub/lab");

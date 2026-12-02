@@ -12,7 +12,6 @@
   }
 
   <div class="columnas">
-    <!-- ================= Categorías ================= -->
     <article class="lc-card">
       <div class="lc-card__head">
         <h2>Categorías <small>{{ categorias().length }} registradas</small></h2>
@@ -25,19 +24,37 @@
           <div class="lc-alert lc-alert--ok" role="status">{{ mensajeCategoria() }}</div>
         }
 
+        <p class="ayuda">Elige la categoría. El edificio ya viene ligado y se muestra en el mapa cuando un alumno pide el equipo.</p>
+        <div class="etiquetas" aria-label="Categorías del laboratorio">
+          @for (ed of edificiosTec; track ed.nombre) {
+            <button class="etiqueta boton" type="button" (click)="usarEdificio(ed)">
+              {{ ed.nombre }} · {{ ed.edificio }}
+            </button>
+          }
+        </div>
+
         <div class="lc-field">
           <label class="lc-label" for="categoria">Nombre de la categoría</label>
           <input id="categoria" class="lc-input" [(ngModel)]="nombreCategoria" maxlength="80"
-                 placeholder="Ej. Osciloscopios" (keyup.enter)="agregarCategoria()" />
+                 placeholder="Ej. Medición" (keyup.enter)="agregarCategoria()" />
         </div>
+        <div class="lc-field">
+          <label class="lc-label" for="edificio">Edificio</label>
+          <input id="edificio" class="lc-input" [(ngModel)]="edificioCategoria" maxlength="120"
+                 placeholder="Ej. Edificio D" />
+        </div>
+        <div id="mapaCategoria" class="mapa-categoria"></div>
         <button class="lc-btn lc-btn--success" type="button" (click)="agregarCategoria()"
                 [disabled]="guardandoCategoria()">
           @if (guardandoCategoria()) {
             <span class="lc-spin" aria-hidden="true"></span> Guardando…
           } @else {
-            Agregar categoría
+            {{ editandoCategoriaId ? 'Guardar categoría' : 'Agregar categoría' }}
           }
         </button>
+        @if (editandoCategoriaId) {
+          <button class="lc-btn lc-btn--ghost" type="button" (click)="cancelarCategoria()">Cancelar</button>
+        }
 
         @if (cargando()) {
           <div class="lc-skeleton cargando"></div>
@@ -46,14 +63,17 @@
         } @else {
           <ul class="etiquetas" aria-label="Categorías registradas">
             @for (c of categorias(); track c.id) {
-              <li class="etiqueta">{{ c.nombre }}</li>
+              <li class="etiqueta">
+                {{ c.nombre }} · {{ c.edificio || 'sin edificio' }}
+                <button type="button" (click)="editarCategoria(c.id)">Editar</button>
+                <button type="button" (click)="eliminarCategoria(c)">Quitar</button>
+              </li>
             }
           </ul>
         }
       </div>
     </article>
 
-    <!-- ================= Usuarios ================= -->
     <article class="lc-card">
       <div class="lc-card__head">
         <h2>Usuarios <small>{{ usuarios().length }} registrados</small></h2>
@@ -98,9 +118,12 @@
           @if (guardandoUsuario()) {
             <span class="lc-spin" aria-hidden="true"></span> Guardando…
           } @else {
-            Agregar usuario
+            {{ editandoUsuarioId ? 'Guardar usuario' : 'Agregar usuario' }}
           }
         </button>
+        @if (editandoUsuarioId) {
+          <button class="lc-btn lc-btn--ghost" type="button" (click)="cancelarUsuario()">Cancelar</button>
+        }
 
         @if (cargando()) {
           <div class="lc-skeleton cargando"></div>
@@ -115,6 +138,7 @@
                   <th>No. control</th>
                   <th>Correo</th>
                   <th>Rol</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -124,6 +148,10 @@
                     <td class="serie">{{ u.noControl }}</td>
                     <td>{{ u.correo }}</td>
                     <td>{{ u.rol }}</td>
+                    <td class="acciones">
+                      <button class="lc-btn lc-btn--ghost" type="button" (click)="editarUsuario(u.id)">Editar</button>
+                      <button class="lc-btn lc-btn--danger" type="button" (click)="eliminarUsuario(u)">Eliminar</button>
+                    </td>
                   </tr>
                 }
               </tbody>

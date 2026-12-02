@@ -1,9 +1,3 @@
-/**
- * "IA" ligera que corre en el navegador (sin llaves ni servicios externos):
- *  - regresión lineal para pronosticar préstamos,
- *  - reglas que generan recomendaciones a partir de los datos,
- *  - comprensión de preguntas por intención (palabras clave ponderadas).
- */
 import { Equipo } from '../Servicios/equipos';
 import {
   EquipoPorEstado,
@@ -43,7 +37,6 @@ export const nombreEstado = (e: string): string =>
     normalizar(e)
   ] ?? e;
 
-/* ---------------- Regresión lineal simple (mínimos cuadrados) ---------------- */
 export function pronosticar(datos: PrestamoPorPeriodo[], pasos = 3): Pronostico | null {
   const orden = [...datos].sort((a, b) => a.anio - b.anio || a.mes - b.mes);
   if (orden.length < 2) return null;
@@ -74,14 +67,12 @@ export function pronosticar(datos: PrestamoPorPeriodo[], pasos = 3): Pronostico 
   return {
     etiquetas,
     real: [...y, ...Array(pasos).fill(null)] as number[],
-    // La línea punteada arranca en el último dato real para que se vea continua
     prediccion: [...Array(n - 1).fill(null), y[n - 1], ...Array.from({ length: pasos }, (_, i) => f(n + i))],
     pendiente: m,
     siguiente: f(n),
   };
 }
 
-/* ---------------- Recomendaciones automáticas ---------------- */
 export function analizar(d: Datos): Hallazgo[] {
   const out: Hallazgo[] = [];
   const total = suma(d.estados.map((e) => Number(e.cantidad)));
@@ -159,7 +150,6 @@ export function analizar(d: Datos): Hallazgo[] {
   return out;
 }
 
-/* ---------------- Preguntas en lenguaje natural ---------------- */
 interface Intencion {
   id: string;
   claves: string[];
@@ -198,7 +188,6 @@ export function responder(pregunta: string, d: Datos): Respuesta {
   const q = normalizar(pregunta).trim();
   if (!q) return { texto: 'Escriba una pregunta o elija una de las sugerencias.' };
 
-  // 1) ¿Menciona un equipo concreto (por nombre o número de serie)?
   const equipo = d.equipos.find(
     (e) => q.includes(normalizar(e.numeroSerie)) || (e.nombre.length > 3 && q.includes(normalizar(e.nombre))),
   );
@@ -212,7 +201,6 @@ export function responder(pregunta: string, d: Datos): Respuesta {
     };
   }
 
-  // 2) Intención con mayor puntaje
   let mejor: { id: string; puntos: number } = { id: '', puntos: 0 };
   for (const it of INTENCIONES) {
     const puntos = it.claves.reduce((acc, c) => acc + (q.includes(c) ? c.split(' ').length : 0), 0);

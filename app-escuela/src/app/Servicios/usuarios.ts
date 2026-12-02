@@ -10,7 +10,6 @@ export interface Usuario {
   rol: string;
 }
 
-/** Datos para dar de alta un usuario (el id lo asigna la base de datos). */
 export interface UsuarioNuevo {
   noControl: string;
   nombre: string;
@@ -29,5 +28,17 @@ export class UsuariosService {
 
   crear(usuario: UsuarioNuevo) {
     return this.http.post<Usuario>(this.base, usuario);
+  }
+
+  obtener(id: number) {
+    return this.http.get<Usuario>(`${this.base}/${id}`);
+  }
+
+  actualizar(usuario: Usuario) {
+    return this.http.put<void>(`${this.base}/${usuario.id}`, usuario);
+  }
+
+  eliminar(id: number) {
+    return this.http.delete<void>(`${this.base}/${id}`);
   }
 }

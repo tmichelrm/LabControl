@@ -15,7 +15,6 @@ namespace EscuelaAPI.Controllers
             this.db = db;
         }
 
-        // Grafica 1: equipos por estado (disponible, prestado, reparacion)
         [HttpGet("EquiposPorEstado")]
         public async Task<ActionResult> EquiposPorEstado()
         {
@@ -31,7 +30,6 @@ namespace EscuelaAPI.Controllers
             return Ok(datos);
         }
 
-        // Grafica 2: prestamos por periodo (agrupados por anio-mes)
         [HttpGet("PrestamosPorPeriodo")]
         public async Task<ActionResult> PrestamosPorPeriodo(
             [FromQuery] DateTime? desde,
@@ -61,7 +59,6 @@ namespace EscuelaAPI.Controllers
             return Ok(datos);
         }
 
-        // Grafica 3: fallas por categoria
         [HttpGet("FallasPorCategoria")]
         public async Task<ActionResult> FallasPorCategoria()
         {

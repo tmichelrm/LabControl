@@ -46,7 +46,6 @@ export class Asistente implements AfterViewInit, OnDestroy {
   private grafica?: Chart;
 
   constructor() {
-    // Repinta la gráfica cuando cambia el tema claro/oscuro
     effect(() => {
       this.tema.oscuro();
       untracked(() => {

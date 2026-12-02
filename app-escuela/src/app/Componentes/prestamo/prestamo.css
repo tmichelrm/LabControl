@@ -1,5 +1,12 @@
 .formulario-caja {
-  max-width: 560px;
+  max-width: 720px;
+}
+
+.mapa-prestamo {
+  height: 280px;
+  width: 100%;
+  border: 1px solid var(--lc-line, #dee2e6);
+  border-radius: 0.5rem;
 }
 
 .formulario {

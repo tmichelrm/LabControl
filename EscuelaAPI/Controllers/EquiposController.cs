@@ -30,7 +30,6 @@ namespace EscuelaAPI.Controllers
                 .ToListAsync();
         }
 
-        // Equipos que ya tienen coordenadas (para el mapa)
         [HttpGet("ConUbicacion")]
         public async Task<ActionResult> GetEquiposConUbicacion()
         {
@@ -84,7 +83,6 @@ namespace EscuelaAPI.Controllers
             return Ok(equipo);
         }
 
-        // Guarda lat/lng que vienen del navegador (geolocalizacion / mapa)
         [HttpPut("{id}/ubicacion")]
         public async Task<ActionResult> ActualizarUbicacion(int id, [FromBody] UbicacionDto ubicacion)
         {
