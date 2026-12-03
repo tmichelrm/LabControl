@@ -18,4 +18,8 @@ public partial class Prestamos
     public virtual Equipos? IdEquipoNavigation { get; set; }
 
     public virtual Usuarios? IdUsuarioNavigation { get; set; }
+
+    public DateTime FechaLimite { get; set; }
+    public bool Perdido { get; set; }
+    public decimal? Sancion { get; set; }
 }

@@ -24,4 +24,6 @@ public partial class Equipos
     public virtual ICollection<Incidencias> Incidencias { get; set; } = new List<Incidencias>();
 
     public virtual ICollection<Prestamos> Prestamos { get; set; } = new List<Prestamos>();
+
+    public decimal Costo { get; set; }
 }

@@ -65,6 +65,9 @@ public partial class LabDbContext : DbContext
                 .HasMaxLength(40)
                 .IsUnicode(false);
 
+            // NUEVO: costo de reposición (sanción por pérdida)
+            entity.Property(e => e.Costo).HasColumnType("decimal(10, 2)");
+
             entity.HasOne(d => d.IdCategoriaNavigation).WithMany(p => p.Equipos)
                 .HasForeignKey(d => d.IdCategoria)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -91,6 +94,9 @@ public partial class LabDbContext : DbContext
         modelBuilder.Entity<Prestamos>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__Prestamo__3214EC07479F9885");
+
+            // NUEVO: monto cobrado si el equipo se pierde
+            entity.Property(e => e.Sancion).HasColumnType("decimal(10, 2)");
 
             entity.HasOne(d => d.IdEquipoNavigation).WithMany(p => p.Prestamos)
                 .HasForeignKey(d => d.IdEquipo)
@@ -122,6 +128,11 @@ public partial class LabDbContext : DbContext
                 .IsUnicode(false);
             entity.Property(e => e.Rol)
                 .HasMaxLength(30)
+                .IsUnicode(false);
+
+            // NUEVO: hash de la contraseña
+            entity.Property(e => e.PasswordHash)
+                .HasMaxLength(200)
                 .IsUnicode(false);
         });
 

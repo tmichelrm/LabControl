@@ -1,7 +1,10 @@
+using System.Text;
 using System.Text.Json.Serialization;
 using EscuelaAPI.Hubs;
 using EscuelaAPI.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,12 +16,30 @@ builder.Services.AddCors(opciones =>
     opciones.AddPolicy("EscuelaPolicy", policy =>
         policy.WithOrigins(
             "http://localhost:4200",
-            "http://192.168.1.90:4200")
+            "http://172.16.22.240:4200")
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials()
     )
 );
+
+// NUEVO: autenticación con JWT
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =>
+    {
+        o.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+        };
+    });
+builder.Services.AddAuthorization();
 
 // Add services to the container.
 
@@ -46,10 +67,11 @@ app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-app.UseAuthorization();
-
+// El orden importa: CORS -> Authentication -> Authorization
 app.UseCors("EscuelaPolicy");
 app.UseWebSockets();
+app.UseAuthentication();   // NUEVO
+app.UseAuthorization();
 
 app.MapControllers();
 app.MapHub<LabHub>("/hub/lab");

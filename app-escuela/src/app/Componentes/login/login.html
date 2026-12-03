@@ -1,0 +1,40 @@
+<section class="lc-page">
+  <article class="lc-card" style="max-width: 420px; margin: 2rem auto;">
+    <div class="lc-card__head">
+      <h2>{{ modoRegistro() ? 'Crear cuenta' : 'Iniciar sesión' }}</h2>
+    </div>
+    <div class="lc-card__body formulario">
+      @if (error()) {
+        <div class="lc-alert lc-alert--error" role="alert">{{ error() }}</div>
+      }
+
+      @if (modoRegistro()) {
+        <div class="lc-field">
+          <label class="lc-label" for="nombre">Nombre</label>
+          <input id="nombre" class="lc-input" [(ngModel)]="nombre" />
+        </div>
+        <div class="lc-field">
+          <label class="lc-label" for="noControl">Número de control</label>
+          <input id="noControl" class="lc-input" maxlength="10" [(ngModel)]="noControl" />
+        </div>
+      }
+
+      <div class="lc-field">
+        <label class="lc-label" for="correo">Correo</label>
+        <input id="correo" class="lc-input" type="email" [(ngModel)]="correo" />
+      </div>
+      <div class="lc-field">
+        <label class="lc-label" for="password">Contraseña</label>
+        <input id="password" class="lc-input" type="password" [(ngModel)]="password"
+               (keyup.enter)="enviar()" />
+      </div>
+
+      <button class="lc-btn lc-btn--primary" type="button" (click)="enviar()" [disabled]="enviando()">
+        {{ modoRegistro() ? 'Crear cuenta' : 'Entrar' }}
+      </button>
+      <button class="lc-btn lc-btn--ghost" type="button" (click)="modoRegistro.set(!modoRegistro())">
+        {{ modoRegistro() ? 'Ya tengo cuenta' : 'Crear cuenta / activar mi cuenta' }}
+      </button>
+    </div>
+  </article>
+</section>

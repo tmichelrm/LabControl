@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace EscuelaAPI.Models;
+
 
 public partial class Usuarios
 {
@@ -16,4 +18,6 @@ public partial class Usuarios
     public string Rol { get; set; } = null!;
 
     public virtual ICollection<Prestamos> Prestamos { get; set; } = new List<Prestamos>();
+    [JsonIgnore]
+    public string? PasswordHash { get; set; }
 }

@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
 
+export const DIAS_PRESTAMO = 3;   // mismo valor que DiasPrestamo en el API
+
 export interface PrestamoNuevo {
   idEquipo: number;
   idUsuario: number;
@@ -13,7 +15,12 @@ export interface Prestamo {
   idEquipo: number;
   idUsuario: number;
   fechaSalida: string;
+  fechaLimite: string;
   fechaDevolucion: string | null;
+  perdido: boolean;
+  sancion: number | null;
+  idEquipoNavigation?: { nombre: string; numeroSerie: string } | null;
+  idUsuarioNavigation?: { nombre: string; noControl: string } | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -25,28 +32,12 @@ export class PrestamosService {
     return this.http.post<Prestamo>(this.base, prestamo);
   }
 
-  listar() {
-    return this.http.get<Prestamo[]>(this.base);
+  // El API ya filtra: el solicitante solo recibe los suyos
+  listarDetalle() {
+    return this.http.get<Prestamo[]>(`${this.base}/PrestamosDetalle`);
   }
 
-  detalle() {
-    return this.http.get<PrestamoDetalle[]>(`${this.base}/PrestamosDetalle`);
+  marcarPerdido(id: number) {
+    return this.http.post<{ id: number; sancion: number }>(`${this.base}/${id}/perdido`, {});
   }
-
-  obtener(id: number) {
-    return this.http.get<PrestamoDetalle>(`${this.base}/${id}`);
-  }
-
-  actualizar(prestamo: Prestamo) {
-    return this.http.put<void>(`${this.base}/${prestamo.id}`, prestamo);
-  }
-
-  eliminar(id: number) {
-    return this.http.delete<void>(`${this.base}/${id}`);
-  }
-}
-
-export interface PrestamoDetalle extends Prestamo {
-  idEquipoNavigation?: { id: number; nombre: string; numeroSerie: string } | null;
-  idUsuarioNavigation?: { id: number; nombre: string; noControl: string } | null;
 }
